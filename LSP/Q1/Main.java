@@ -1,3 +1,135 @@
+// package LSP.Q1;
+
+// abstract class BankAccount {
+//     protected double balance;
+
+//     BankAccount(double balance) {
+//         this.balance = balance;
+//     }
+
+//     public abstract void deposit(double amount);
+
+//     public abstract void withdraw(double amount);
+
+//     public double getBalance() {
+//         return balance;
+//     }
+// }
+
+// class SavingsAccount extends BankAccount {
+
+//     SavingsAccount(double balance) {
+//         super(balance);
+//     }
+
+//     @Override
+//     public void deposit(double amount) {
+//         if (amount > 0) {
+//             balance += amount;
+//             System.out.println("Deposited: " + amount);
+//         }
+//     }
+
+//     @Override
+//     public void withdraw(double amount) {
+//         if (amount > 0 && amount <= balance) {
+//             balance -= amount;
+//             System.out.println("Withdrawn: " + amount);
+//         } else {
+//             System.out.println("Invalid withdrawal");
+//         }
+//     }
+// }
+
+// class CurrentAccount extends BankAccount {
+
+//     CurrentAccount(double balance) {
+//         super(balance);
+//     }
+
+//     @Override
+//     public void deposit(double amount) {
+//         if (amount > 0) {
+//             balance += amount;
+//             System.out.println("Deposited: " + amount);
+//         }
+//     }
+
+//     @Override
+//     public void withdraw(double amount) {
+//         if (amount > 0 && amount <= balance) {
+//             balance -= amount;
+//             System.out.println("Withdrawn: " + amount);
+//         } else {
+//             System.out.println("Invalid withdrawal");
+//         }
+//     }
+// }
+
+// class FixedDepositAccount extends BankAccount {
+
+//     FixedDepositAccount(double balance) {
+//         super(balance);
+//     }
+
+//     @Override
+//     public void deposit(double amount) {
+//         if (amount > 0) {
+//             balance += amount;
+//             System.out.println("Deposited: " + amount);
+//         }
+//     }
+
+//     @Override
+//     public void withdraw(double amount) {
+//         throw new UnsupportedOperationException(
+//             "Withdrawal is not allowed in Fixed Deposit Account"
+//         );
+//     }
+// }
+
+// class TransactionService {
+
+//     public void performDeposit(BankAccount account, double amount) {
+//         account.deposit(amount);
+//         System.out.println("Deposit transaction logged");
+//     }
+
+//     public void performWithdrawal(BankAccount account, double amount) {
+//         account.withdraw(amount);
+//         System.out.println("Withdrawal transaction logged");
+//     }
+
+//     public void displayBalance(BankAccount account) {
+//         System.out.println("Balance: " + account.getBalance());
+//     }
+// }
+
+// public class Main {
+//     public static void main(String[] args) {
+
+//         BankAccount savings = new SavingsAccount(5000);
+//         BankAccount current = new CurrentAccount(10000);
+//         BankAccount fixed = new FixedDepositAccount(20000);
+
+//         TransactionService service = new TransactionService();
+
+//         service.performDeposit(savings, 2000);
+//         service.performWithdrawal(savings, 1000);
+//         service.displayBalance(savings);
+
+//         service.performWithdrawal(current, 3000);
+//         service.displayBalance(current);
+
+//         service.performDeposit(fixed, 5000);
+//         service.displayBalance(fixed);
+
+//         // LSP violation
+//         service.performWithdrawal(fixed, 1000);
+//     }
+// }
+
+
 package LSP.Q1;
 
 abstract class BankAccount {
