@@ -1,0 +1,30 @@
+interface Component {
+    void operation();
+}
+
+class ConcreteComponent implements Component {
+    public void operation() {
+        // Original functionality
+    }
+}
+
+abstract class Decorator implements Component {
+
+    protected final Component component;
+
+    Decorator(Component component) {
+        this.component = component;
+    }
+}
+
+class ConcreteDecorator extends Decorator {
+
+    ConcreteDecorator(Component component) {
+        super(component);
+    }
+
+    public void operation() {
+        component.operation();
+        // Additional functionality
+    }
+}
